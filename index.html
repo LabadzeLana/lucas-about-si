@@ -92,7 +92,7 @@ header .tools{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
 
 .chap-no{font:700 calc(var(--pw)*.032) "Noto Sans Georgian",sans-serif; letter-spacing:.14em; color:var(--pink-deep); text-transform:uppercase; margin-bottom:calc(var(--pw)*.02)}
 h2{font-weight:700; font-size:calc(var(--pw)*.072); line-height:1.2; margin:0 0 calc(var(--pw)*.05)}
-.body p{font-size:calc(var(--pw)*.046); line-height:1.65; margin:0 0 calc(var(--pw)*.03)}
+.body p{font-size:calc(var(--pw)*.046*var(--fit,1)); line-height:1.65; margin:0 0 calc(var(--pw)*.03)}
 .body p:first-child::first-letter{font-size:1.9em; font-weight:700; color:var(--red); float:left; line-height:.9; margin:.08em .08em 0 0}
 .continued .body p:first-child::first-letter{all:unset}
 .pic{margin-top:auto; border-radius:10px; overflow:hidden; flex:1 1 auto; min-height:0; max-height:52%; display:flex}
@@ -201,6 +201,19 @@ html[lang="en"] .chap-no{letter-spacing:.1em}
 .voice svg{width:1.25em; height:1.25em}
 .voice.playing .w1{animation:pulse 1s infinite} .voice.playing .w2{animation:pulse 1s .25s infinite}
 .pic-cap{margin-top:calc(var(--pw)*.025); text-align:center; font:600 calc(var(--pw)*.032)/1.4 "Noto Sans Georgian",sans-serif; color:var(--muted); letter-spacing:.02em}
+
+/* ---------- phones ---------- */
+#stage, header, footer{touch-action:manipulation}
+@media (max-height:500px) and (orientation:landscape){
+  /* phone on its side: slim top bar, arrows at the sides, book as big as possible */
+  header{inset:6px 8px auto 8px !important; height:42px}
+  #stage{inset:54px 0 6px 0 !important}
+  footer{inset:0 !important}
+  footer .navbar{display:block; background:none; border:0; padding:0}
+  footer .meta{display:none}
+  footer .nav{position:fixed; top:calc(50% + 6px); background:#fffaf3; border:1px solid var(--line); pointer-events:auto}
+  #prev{left:10px} #next{right:10px}
+}
 
 /* ================= redesign: flat controls, same warm palette ================= */
 :root{ --line:#e6d9c8; --chip:#f5ece0; --chip-hover:#efe2d1; --ease:cubic-bezier(.3,.7,.3,1) }
@@ -609,18 +622,30 @@ window.UI_TEXT = {
 
   /* ---------- layout ---------- */
   function sizeFor(m){
-    const top = 72;
-    const availH = window.innerHeight - top - 84 - 12;
-    const availW = window.innerWidth - (m==="spread"?48:24);
+    const cs = getComputedStyle(document.getElementById("stage"));
+    const top = parseFloat(cs.top)||72, bottom = parseFloat(cs.bottom)||84;
+    const availH = window.innerHeight - top - bottom - 12;
+    const availW = window.innerWidth - (m==="spread"?48:24) - (shortLandscape()?112:0);
     let ph = Math.min(availH, 860);
     let pw = ph*0.72;
     const cols = m==="spread"?2:1;
     if(pw*cols > availW){ pw = availW/cols; ph = pw/0.72; }
     return {pw,ph};
   }
+  function shortLandscape(){ return window.innerHeight < 500 && window.innerWidth > window.innerHeight; }
+  /* shrink body text a little on text-only pages that would run into the bottom margin */
+  function fitText(){
+    book.querySelectorAll(".page .body").forEach(body=>{
+      const pg = body.closest(".page"); body.style.removeProperty("--fit");
+      if(pg.querySelector(".pic")) return;
+      const limit = pg.clientHeight - parseFloat(getComputedStyle(pg).paddingBottom)*0.5;
+      let k = 1;
+      while(body.offsetTop + body.offsetHeight > limit && k > 0.8){ k -= 0.02; body.style.setProperty("--fit", k.toFixed(2)); }
+    });
+  }
   function chooseMode(){
     const s = sizeFor("spread");
-    return (s.pw >= 300 && window.innerWidth > window.innerHeight*0.95) ? "spread" : "single";
+    return (s.pw >= (shortLandscape()?180:300) && window.innerWidth > window.innerHeight*0.95) ? "spread" : "single";
   }
   function build(){
     mode = chooseMode();
@@ -640,6 +665,7 @@ window.UI_TEXT = {
       for(let i=0;i<N;i++){ const w=el("div","sp"); w.dataset.i=i; w.appendChild(renderPage(i)); book.appendChild(w); }
     }
     update(true);
+    fitText();
   }
 
   function flippedFor(i){ return Math.ceil(i/2); }
@@ -716,7 +742,7 @@ window.UI_TEXT = {
   });
   let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const m=chooseMode(); const s=sizeFor(m);
     document.documentElement.style.setProperty("--pw", s.pw+"px"); document.documentElement.style.setProperty("--ph", s.ph+"px");
-    if(m!==mode) build(); },150); });
+    if(m!==mode) build(); else fitText(); },150); });
 
 
   /* ---------- original viewer ---------- */

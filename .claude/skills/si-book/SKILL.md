@@ -56,5 +56,6 @@ A digital copy of a handwritten, hand-drawn, thread-bound book by **Lucas (áƒšáƒ
 ## How the user likes to work
 - **For design changes: build a preview first and wait for approval.** Copy to `index.redesign.html` (or similar), make the changes there, and show it in the built-in browser pane (preview server `si-book`, then go to `http://localhost:8765/<file>`). Apply it to `index.html` only after the user confirms. Back up before applying and delete the preview file afterwards.
 - Small, clearly specified changes (for example "use the favicon there") can go straight into `index.html`, with a backup.
+- Phones: portrait shows one page at a time. A phone on its side (height < 500px) gets a slim top bar, side arrows and a two-page spread (`shortLandscape()`, CSS `/* ---------- phones ---------- */`). `fitText()` shrinks body text by up to 20% on text-only pages that would overflow. Swipe needs more than 40px of horizontal movement. To test touch, dispatch `TouchEvent`s on `#stage` in the browser pane with `resize_window` presets (375x812, 360x640, 320x568, 812x375).
 - Always check in the browser pane after a change: turn pages with the ArrowRight key, check both languages and look at the console for errors.
 - The user writes in English, and the book content is in Georgian plus English.
