@@ -24,7 +24,8 @@ A digital copy of a handwritten, hand-drawn, thread-bound book by **Lucas (áƒšáƒ
 - **Before any big change, make a backup:** `cp index.html index.before-<change>.html`.
 
 ## Structure inside index.html
-- `<style>` sections, in order: the base book styles; `/* small taped snapshots */`; then `/* ===== redesign: flat controls ===== */`, which comes last and wins.
+- `<style>` sections, in order: the base book styles, then `/* ===== redesign: flat controls ===== */`, which comes last and wins.
+- GitHub: https://github.com/LabadzeLana/lucas-about-si (public, branch `main`). Backups and full-size photos are left out by `.gitignore`. Commit and push only when the user asks. GitHub Pages isn't turned on.
 - `<header>`: the logo img, `#brand`, the `.lang` toggle (`.lang-pill` + `button[data-lang=ka|en]`), `#btnOrig` (contains `#btnOrigLbl`).
 - `<footer>`: `.navbar` with `#prev`, `.meta` (`#count` + `.progress > #progressBar`), `#next`. Prev/next use SVG chevrons.
 - `#orig`: the viewer for the original handwritten pages (`#origTitle`, `#origClose` > `#origCloseLbl`, `#origPrev/#origNext`, `#origThumbs`).
@@ -46,7 +47,8 @@ A digital copy of a handwritten, hand-drawn, thread-bound book by **Lucas (áƒšáƒ
 - Warm, simple and childlike, with **flat** controls: no shadows, gradients or blur on buttons; hover only changes the colour.
 - Colours: page background `#efe6da`, paper `#fffdf8`, ink `#2f2a26`, muted `#7a6f66`, pink `#f4a9c4`, deep pink `#e98fb0`, red `#d9473f`, thread `#1f2a44`. The flat button tile is `#f5ece0` (hover `#efe2d1`), the border line `#e6d9c8`, and the bars `#fffaf3`.
 - Fonts: Noto Serif Georgian for body text and Noto Sans Georgian for interface text (Google Fonts). English pages use Georgia first.
-- Photos: a "This is Si." polaroid page with pink tape. Photos on text pages are **smaller taped snapshots** (`.pic.snap.v0/v1/v2`), each with a different tilt, position and tape placement. Lucas's drawings stay unframed (`mix-blend-mode:multiply`).
+- Photos: only the "This is Si." page (page 2) is a polaroid with pink tape. Photos on text pages (pages 7, 9 and 11) are **plain rounded pictures** (`.pic`). The user tried taped snapshot frames for these and chose to keep them plain, so don't add frames back. Lucas's drawings stay unframed (`mix-blend-mode:multiply`).
+- Page 9's photo is Bobby in a bow tie (`bobbie.jpeg`). To swap a photo, replace the base64 `img` of that page in `window.BOOK` (find it by a nearby unique Georgian sentence).
 - The cover and back cover are pink with dark thread stitches on the spine.
 
 ## How the user likes to work
