@@ -1,0 +1,11 @@
+.DS_Store
+# backups and working copies
+index.before-*.html
+index.backup.html
+index.redesign.html
+Claude outputs/
+# original full-size photos (already embedded in index.html)
+IMG_*.jpeg
+Si.JPG
+# old multi-file version (superseded by index.html)
+/si-book/
