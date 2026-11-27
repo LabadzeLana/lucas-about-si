@@ -48,7 +48,9 @@ A digital copy of a handwritten, hand-drawn, thread-bound book by **Lucas (ლ�
 - Colours: page background `#efe6da`, paper `#fffdf8`, ink `#2f2a26`, muted `#7a6f66`, pink `#f4a9c4`, deep pink `#e98fb0`, red `#d9473f`, thread `#1f2a44`. The flat button tile is `#f5ece0` (hover `#efe2d1`), the border line `#e6d9c8`, and the bars `#fffaf3`.
 - Fonts: Noto Serif Georgian for body text and Noto Sans Georgian for interface text (Google Fonts). English pages use Georgia first.
 - Photos: only the "This is Si." page (page 2) is a polaroid with pink tape. Photos on text pages (pages 7, 9 and 11) are **plain rounded pictures** (`.pic`). The user tried taped snapshot frames for these and chose to keep them plain, so don't add frames back. Lucas's drawings stay unframed (`mix-blend-mode:multiply`).
-- Page 9's photo is Bobby in a bow tie (`bobbie.jpeg`). To swap a photo, replace the base64 `img` of that page in `window.BOOK` (find it by a nearby unique Georgian sentence).
+- Chapter 1 is split over two pages: page 4 has the first two paragraphs and Lucas's drawing of the hands and the tree, and page 5 has the New Year paragraph and Si by the golden tree (`Si-tree.jpeg`). There's no separate drawing page any more.
+- Page 2 ("This is Si.") has a pink "Listen to Si's voice" / „მოუსმინე სის ხმას" button that plays Si barking, sound only (`window.SI_VOICE`, AAC base64, ~17 s, taken from `Si barking.mov` with `afconvert`; ffmpeg isn't installed). It switches to "Stop" while playing. The code is `toggleVoice()` / `syncVoice()`.
+- Page 9's photo is Bobby in a bow tie (`bobbie.jpeg`). A text page can set `imgPos` (CSS object-position, e.g. "50% 40%") to choose which part of a cropped photo stays in view. To swap a photo, replace the base64 `img` of that page in `window.BOOK` (find it by a nearby unique Georgian sentence).
 - The cover and back cover are pink with dark thread stitches on the spine.
 
 ## How the user likes to work

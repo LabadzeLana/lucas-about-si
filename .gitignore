@@ -9,3 +9,5 @@ IMG_*.jpeg
 Si.JPG
 # old multi-file version (superseded by index.html)
 /si-book/
+# source videos (sound is embedded in index.html)
+*.mov
